@@ -84,7 +84,7 @@ const ContactSection = () => {
               referrerPolicy="no-referrer-when-downgrade"
             />
             <div className="contact__map-tag">
-              <span className="contact__pulse" /> Nandigama, Krishna District
+              <span className="contact__pulse" /> Nandigama, NTR District
             </div>
           </div>
         </div>

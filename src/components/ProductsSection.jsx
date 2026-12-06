@@ -8,7 +8,10 @@ const products = [
     description:
       'Premium refined palmolein with high oxidative stability — the dependable choice for commercial frying and everyday cooking.',
     image: '/palmolein-oil.jpg',
-    tags: ['Refined', 'Commercial frying', 'Bulk tins'],
+    brand: 'Vinayaka Gold',
+    maker: 'Packed & marketed by us',
+    pack: '13 kg tin',
+    tags: ['Refined', 'Commercial frying'],
     tint: '#e3a92b',
   },
   {
@@ -17,7 +20,10 @@ const products = [
     description:
       'Light, clean-tasting and rich in Vitamin E. Ideal for daily cooking, baking and dressings in homes and kitchens alike.',
     image: '/sunflower-oil.jpg',
-    tags: ['Refined', 'Light & healthy', 'Bulk tins'],
+    brand: 'Gold Drop',
+    maker: 'by Lohiya Group, Hyderabad',
+    pack: '15 kg tin',
+    tags: ['Refined', 'Light & healthy'],
     tint: '#7fb08a',
   },
   {
@@ -26,7 +32,10 @@ const products = [
     description:
       'Authentic filtered groundnut oil with a rich, nutty aroma that brings traditional dishes and pickles to life.',
     image: '/groundnut-oil.jpg',
-    tags: ['Double filtered', 'Traditional', 'Bulk tins'],
+    brand: 'Vinayaka',
+    maker: 'Packed & marketed by us',
+    pack: '15 kg tin',
+    tags: ['Double filtered', 'Pickle special'],
     tint: '#c97a17',
   },
 ];
@@ -66,6 +75,18 @@ const ProductsSection = () => {
                   <span className="product__index">0{i + 1}</span>
                   <h3 className="product__name">{p.name}</h3>
                 </div>
+                <dl className="product__specs">
+                  <div>
+                    <dt>Brand</dt>
+                    <dd>
+                      {p.brand} <small>{p.maker}</small>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Pack</dt>
+                    <dd>{p.pack}</dd>
+                  </div>
+                </dl>
                 <p className="product__desc">{p.description}</p>
                 <ul className="product__tags">
                   {p.tags.map((t) => (

@@ -121,3 +121,23 @@
 @media (max-width: 680px) {
   .products__grid { grid-template-columns: 1fr; }
 }
+
+.product__specs {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1.1rem;
+  border-radius: var(--radius-sm);
+  background: var(--cream);
+}
+.product__specs dt {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.product__specs dd { font-weight: 700; color: var(--ink); font-size: 0.95rem; line-height: 1.35; }
+.product__specs dd small { display: block; font-weight: 500; color: var(--muted); font-size: 0.78rem; }
+.product__specs > div:last-child { text-align: right; }

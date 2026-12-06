@@ -59,17 +59,39 @@
 }
 .brands__tile:hover img { filter: none; transform: scale(1.06); }
 
-.brands__note {
+.brands__oils {
   grid-column: span 2;
   margin-top: 3.5rem;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.2rem;
-  line-height: 1.5;
-  color: var(--forest);
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
 }
+.brands__oils li {
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--forest);
+  color: rgba(247, 240, 225, 0.7);
+}
+.brands__oils li:first-child { background: var(--ink); }
+.brands__oils-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.4rem;
+}
+.brands__oils strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 450;
+  font-size: 1.7rem;
+  color: var(--cream);
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+.brands__oils p { font-size: 0.9rem; line-height: 1.55; }
 
 @media (max-width: 960px) {
   .brands__grid { grid-template-columns: 1fr; gap: 3rem; }
@@ -78,5 +100,5 @@
   .brands__highlights { grid-template-columns: 1fr; }
   .brands__tile { padding: 1.25rem; }
   .brands__tile:nth-child(2) { margin-top: 0; }
-  .brands__note { margin-top: 1rem; }
+  .brands__oils { margin-top: 1rem; grid-template-columns: 1fr; }
 }

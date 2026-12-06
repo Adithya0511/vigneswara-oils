@@ -6,7 +6,7 @@ const facts = [
   { icon: Scale, label: 'Legal status', value: 'Proprietorship' },
   { icon: FileCheck2, label: 'GST registration', value: 'February 2024' },
   { icon: Clock3, label: 'Experience', value: '8+ years' },
-  { icon: MapPin, label: 'Location', value: 'Nandigama, Krishna, AP' },
+  { icon: MapPin, label: 'Location', value: 'Nandigama, NTR District, AP' },
 ];
 
 const AboutSection = () => {

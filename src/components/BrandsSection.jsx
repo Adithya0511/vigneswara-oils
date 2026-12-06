@@ -46,10 +46,23 @@ const BrandsSection = () => {
               <img src={b.logo} alt={`${b.name} logo`} loading="lazy" />
             </div>
           ))}
-          <p className="brands__note reveal" style={{ '--d': '0.2s' }}>
-            “Vigneswara Oils And Enterprises deals with recognised brands and quality products to
-            serve customers with reliability and consistency.”
-          </p>
+          <ul className="brands__oils reveal" style={{ '--d': '0.2s' }}>
+            <li>
+              <span className="brands__oils-tag">Our own brand</span>
+              <strong>Vinayaka</strong>
+              <p>
+                Vinayaka Gold refined palmolein and Vinayaka double filtered groundnut oil, packed
+                and marketed by Vigneswara Oils And Enterprises.
+              </p>
+            </li>
+            <li>
+              <span className="brands__oils-tag">Sunflower oil</span>
+              <strong>Gold Drop</strong>
+              <p>
+                Refined sunflower oil from the Lohiya Group of Hyderabad, a refiner since 1990.
+              </p>
+            </li>
+          </ul>
         </div>
       </div>
     </section>

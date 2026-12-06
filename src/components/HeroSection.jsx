@@ -39,7 +39,7 @@ const HeroSection = () => {
           </h1>
           <p className="hero__sub reveal" style={{ '--d': '0.16s' }}>
             Vigneswara Oils And Enterprises supplies retailers, distributors and businesses across
-            the Krishna region with trusted palmolein, sunflower and groundnut oils — on time, at fair
+            NTR district and beyond with trusted palmolein, sunflower and groundnut oils — on time, at fair
             wholesale prices.
           </p>
           <div className="hero__actions reveal" style={{ '--d': '0.24s' }}>
