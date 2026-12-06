@@ -1,47 +1,82 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import './ProductsSection.css';
 
-const ProductsSection = () => {
-  const products = [
-    {
-      id: 1,
-      name: 'PM Oil (Palmolein Oil)',
-      description: 'Premium quality refined palmolein oil, perfect for commercial frying and cooking due to its high oxidative stability.',
-      image: '/palmolein-oil.jpg',
-    },
-    {
-      id: 2,
-      name: 'SF Oil (Sunflower Oil)',
-      description: 'Light, healthy, and rich in Vitamin E. Ideal for everyday cooking, baking, and salad dressings.',
-      image: '/sunflower-oil.jpg',
-    },
-    {
-      id: 3,
-      name: 'GN Oil (Groundnut Oil)',
-      description: 'Authentic filtered groundnut oil that adds a rich, nutty flavor to traditional dishes. 100% natural and pure.',
-      image: '/groundnut-oil.jpg',
-    }
-  ];
+const products = [
+  {
+    code: 'PM',
+    name: 'Palmolein Oil',
+    description:
+      'Premium refined palmolein with high oxidative stability — the dependable choice for commercial frying and everyday cooking.',
+    image: '/palmolein-oil.jpg',
+    tags: ['Refined', 'Commercial frying', 'Bulk tins'],
+    tint: '#e3a92b',
+  },
+  {
+    code: 'SF',
+    name: 'Sunflower Oil',
+    description:
+      'Light, clean-tasting and rich in Vitamin E. Ideal for daily cooking, baking and dressings in homes and kitchens alike.',
+    image: '/sunflower-oil.jpg',
+    tags: ['Refined', 'Light & healthy', 'Bulk tins'],
+    tint: '#7fb08a',
+  },
+  {
+    code: 'GN',
+    name: 'Groundnut Oil',
+    description:
+      'Authentic filtered groundnut oil with a rich, nutty aroma that brings traditional dishes and pickles to life.',
+    image: '/groundnut-oil.jpg',
+    tags: ['Double filtered', 'Traditional', 'Bulk tins'],
+    tint: '#c97a17',
+  },
+];
 
+const ProductsSection = () => {
   return (
-    <section id="products" className="section-padding">
+    <section id="products" className="section products">
       <div className="container">
-        <h2 className="section-title">Our Premium Products</h2>
-        
-        <div className="grid grid-3">
-          {products.map((product) => (
-            <div key={product.id} className="product-card card">
-              <div className="product-image-wrapper">
-                <img src={product.image} alt={product.name} className="product-image" />
+        <div className="section-head">
+          <div>
+            <p className="eyebrow reveal">
+              <span className="num">02</span> Our products
+            </p>
+            <h2 className="display reveal" style={{ '--d': '0.06s' }}>
+              Three essential oils, <em>supplied in bulk</em>.
+            </h2>
+          </div>
+          <p className="lead reveal" style={{ '--d': '0.12s' }}>
+            Every tin we distribute comes from trusted refiners and packers. Order a few tins or in
+            bulk — we keep stock moving so your shelves never run dry.
+          </p>
+        </div>
+
+        <div className="products__grid">
+          {products.map((p, i) => (
+            <article
+              key={p.code}
+              className="product reveal"
+              style={{ '--d': `${i * 0.1}s`, '--tint': p.tint }}
+            >
+              <div className="product__media">
+                <img src={p.image} alt={`${p.name} tin`} loading="lazy" />
+                <span className="product__code">{p.code}</span>
               </div>
-              <div className="product-info">
-                <h3 className="product-title">{product.name}</h3>
-                <p className="product-desc">{product.description}</p>
-                <a href="#contact" className="btn btn-outline product-btn">
-                  Enquire Now <ArrowRight size={16} />
+              <div className="product__body">
+                <div className="product__row">
+                  <span className="product__index">0{i + 1}</span>
+                  <h3 className="product__name">{p.name}</h3>
+                </div>
+                <p className="product__desc">{p.description}</p>
+                <ul className="product__tags">
+                  {p.tags.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+                <a href="#contact" className="product__link">
+                  Enquire for pricing <ArrowUpRight size={18} />
                 </a>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

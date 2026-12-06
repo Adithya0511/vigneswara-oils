@@ -1,71 +1,80 @@
 import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
+import LogoMark from './LogoMark';
 import './Navbar.css';
+
+const navLinks = [
+  { name: 'About', href: '#about' },
+  { name: 'Products', href: '#products' },
+  { name: 'Why Us', href: '#why-us' },
+  { name: 'Brands', href: '#brands' },
+  { name: 'Contact', href: '#contact' },
+];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Products', href: '#products' },
-    { name: 'Why Us', href: '#why-us' },
-    { name: 'Contact', href: '#contact' },
-  ];
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }, [isOpen]);
 
   return (
-    <nav className={`navbar ${scrolled ? 'navbar-scrolled' : ''}`}>
-      <div className="container navbar-container">
-        <a href="#home" className="navbar-logo">
-          <span className={scrolled ? "text-primary" : "text-white"}>Vigneswara</span> Oils
+    <header className={`nav ${scrolled ? 'nav--scrolled' : ''} ${isOpen ? 'nav--open' : ''}`}>
+      <div className="container nav__inner">
+        <a href="#home" className="nav__logo" onClick={() => setIsOpen(false)}>
+          <LogoMark />
+          <span className="nav__wordmark">
+            <strong>Vigneswara</strong>
+            <small>Oils &amp; Enterprises</small>
+          </span>
         </a>
 
-        {/* Desktop Nav */}
-        <ul className="navbar-links">
+        <nav className="nav__links" aria-label="Primary">
           {navLinks.map((link) => (
-            <li key={link.name}>
-              <a href={link.href} className="navbar-link">{link.name}</a>
-            </li>
+            <a key={link.name} href={link.href} className="nav__link">
+              {link.name}
+            </a>
           ))}
-          <li>
-            <a href="#contact" className="btn btn-primary" style={{ padding: '0.5rem 1.25rem', fontSize: '0.9rem' }}>Get Quote</a>
-          </li>
-        </ul>
+        </nav>
 
-        {/* Mobile Nav Toggle */}
-        <button className="navbar-toggle" onClick={() => setIsOpen(!isOpen)}>
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
+        <a href="#contact" className="btn btn-gold nav__cta">
+          Get a Quote <ArrowUpRight size={16} />
+        </a>
+
+        <button
+          className="nav__toggle"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isOpen}
+        >
+          {isOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
 
-      {/* Mobile Nav Menu */}
-      {isOpen && (
-        <div className="navbar-mobile-menu">
-          <ul className="navbar-mobile-links">
-            {navLinks.map((link) => (
-              <li key={link.name}>
-                <a 
-                  href={link.href} 
-                  className="navbar-mobile-link"
-                  onClick={() => setIsOpen(false)}
-                >
-                  {link.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </nav>
+      <div className="nav__drawer" aria-hidden={!isOpen}>
+        <ul>
+          {navLinks.map((link, i) => (
+            <li key={link.name} style={{ '--i': i }}>
+              <a href={link.href} onClick={() => setIsOpen(false)}>
+                <span>0{i + 1}</span>
+                {link.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a href="tel:+919848414764" className="btn btn-gold nav__drawer-cta" onClick={() => setIsOpen(false)}>
+          Call +91 98484 14764
+        </a>
+      </div>
+    </header>
   );
 };
 

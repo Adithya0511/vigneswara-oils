@@ -1,86 +1,111 @@
-.contact-grid {
+.contact { padding-top: 2rem; }
+
+.contact__grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  background-color: var(--cards);
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: var(--shadow-md);
-}
-
-.contact-info {
-  padding: 3rem;
-}
-
-.contact-subtitle {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--primary);
-  margin-bottom: 1rem;
-}
-
-.contact-text {
-  color: #666;
-  margin-bottom: 2.5rem;
-  line-height: 1.6;
-}
-
-.contact-details {
-  display: flex;
-  flex-direction: column;
+  grid-template-columns: 1fr 1.1fr;
   gap: 2rem;
-  margin-bottom: 3rem;
+  align-items: stretch;
 }
 
-.contact-item {
-  display: flex;
-  gap: 1.25rem;
-  align-items: flex-start;
-}
+.contact__info { display: flex; flex-direction: column; }
 
-.contact-icon {
-  color: var(--secondary);
-  flex-shrink: 0;
-  margin-top: 0.25rem;
-}
-
-.contact-label {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 0.5rem;
-}
-
-.contact-value {
-  color: #555;
-  line-height: 1.6;
-}
-
-.contact-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.contact-btn {
-  display: flex;
+.contact__row {
+  display: grid;
+  grid-template-columns: 52px 1fr 24px;
+  gap: 1.1rem;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  flex: 1 1 auto;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding 0.5s var(--ease);
 }
+.contact__row:first-child { border-top: 1px solid var(--line); }
+.contact__row:hover { padding-left: 0.6rem; }
+.contact__row small {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+.contact__row strong {
+  font-family: var(--font-display);
+  font-weight: 450;
+  font-size: 1.3rem;
+  color: var(--ink);
+  line-height: 1.35;
+  word-break: break-word;
+}
+.contact__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: var(--cream);
+  color: var(--amber);
+  transition: background 0.3s, color 0.3s;
+}
+.contact__row:hover .contact__icon { background: var(--ink); color: var(--gold); }
+.contact__go { color: var(--muted); transition: transform 0.5s var(--ease), color 0.3s; }
+.contact__row:hover .contact__go { transform: rotate(45deg); color: var(--amber); }
 
-.contact-map {
-  min-height: 400px;
+.contact__actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 2rem; }
+
+.contact__map {
+  position: relative;
+  min-height: 440px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+  background: var(--sand);
+}
+.contact__map iframe {
+  position: absolute;
+  inset: 0;
   width: 100%;
+  height: 100%;
+  border: 0;
+  filter: saturate(0.8) contrast(1.02);
+}
+.contact__map-tag {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 0.85rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+.contact__pulse {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 0 rgba(227, 169, 43, 0.6);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  70% { box-shadow: 0 0 0 10px rgba(227, 169, 43, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(227, 169, 43, 0); }
 }
 
-@media (max-width: 992px) {
-  .contact-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .contact-map {
-    height: 400px;
-  }
+@media (max-width: 960px) {
+  .contact__grid { grid-template-columns: 1fr; }
+  .contact__map { min-height: 360px; }
+}
+@media (max-width: 520px) {
+  .contact__row { grid-template-columns: 44px 1fr; }
+  .contact__icon { width: 44px; height: 44px; }
+  .contact__go { display: none; }
+  .contact__row strong { font-size: 1.1rem; }
+  .contact__actions .btn { flex: 1 1 100%; }
 }

@@ -1,63 +1,61 @@
-import { Building, Scale, FileText, Clock, MapPin } from 'lucide-react';
+import { Building2, Scale, FileCheck2, Clock3, MapPin } from 'lucide-react';
 import './AboutSection.css';
+
+const facts = [
+  { icon: Building2, label: 'Nature of business', value: 'Trader · Wholesaler · Distributor' },
+  { icon: Scale, label: 'Legal status', value: 'Proprietorship' },
+  { icon: FileCheck2, label: 'GST registration', value: 'February 2024' },
+  { icon: Clock3, label: 'Experience', value: '8+ years' },
+  { icon: MapPin, label: 'Location', value: 'Nandigama, Krishna, AP' },
+];
 
 const AboutSection = () => {
   return (
-    <section id="about" className="section-padding bg-background">
-      <div className="container">
-        <h2 className="section-title">About Vigneswara Oils And Enterprises</h2>
-        
-        <div className="about-grid">
-          <div className="about-content">
-            <p className="about-text">
-              <strong>Vigneswara Oils And Enterprises</strong> is a trusted wholesale distributor based in Nandigama, Andhra Pradesh. We are committed to delivering quality products and dependable services while building long-term relationships with customers and business partners.
+    <section id="about" className="section about">
+      <div className="container about__grid">
+        <div className="about__intro">
+          <p className="eyebrow reveal">
+            <span className="num">01</span> About us
+          </p>
+          <h2 className="display reveal" style={{ '--d': '0.06s' }}>
+            A local distributor built on <em>trust</em>, one tin at a time.
+          </h2>
+          <div className="about__body reveal" style={{ '--d': '0.12s' }}>
+            <p>
+              <strong>Vigneswara Oils And Enterprises</strong> is a wholesale distributor based in
+              Nandigama, Andhra Pradesh. We are committed to delivering quality products and
+              dependable service while building long-term relationships with customers and business
+              partners.
             </p>
-            <p className="about-text">
-              With over 8 years of experience in the industry, we have established a strong distribution network, ensuring competitive pricing and consistent supply for all our clients across the region.
+            <p>
+              Over more than eight years we have built a strong distribution network that keeps
+              pricing competitive and supply consistent for every client across the region.
             </p>
           </div>
-          
-          <div className="about-card card">
-            <h3 className="card-title">Business Information</h3>
-            <ul className="info-list">
-              <li>
-                <Building className="info-icon" />
-                <div>
-                  <span className="info-label">Nature of Business</span>
-                  <span className="info-value">Trader / Wholesaler / Distributor</span>
-                </div>
-              </li>
-              <li>
-                <Scale className="info-icon" />
-                <div>
-                  <span className="info-label">Legal Status</span>
-                  <span className="info-value">Proprietorship</span>
-                </div>
-              </li>
-              <li>
-                <FileText className="info-icon" />
-                <div>
-                  <span className="info-label">GST Registration</span>
-                  <span className="info-value">Feb 2024</span>
-                </div>
-              </li>
-              <li>
-                <Clock className="info-icon" />
-                <div>
-                  <span className="info-label">Experience</span>
-                  <span className="info-value">8+ Years</span>
-                </div>
-              </li>
-              <li>
-                <MapPin className="info-icon" />
-                <div>
-                  <span className="info-label">Location</span>
-                  <span className="info-value">Nandigama, Krishna, AP</span>
-                </div>
-              </li>
-            </ul>
-          </div>
+
+          <blockquote className="about__quote reveal" style={{ '--d': '0.18s' }}>
+            <span aria-hidden="true">“</span>
+            Quality you can taste, supply you can count on.
+          </blockquote>
         </div>
+
+        <aside className="about__card reveal" style={{ '--d': '0.1s' }}>
+          <div className="about__card-head">
+            <span>Business profile</span>
+            <span className="about__card-tag">Verified</span>
+          </div>
+          <ul className="about__facts">
+            {facts.map(({ icon: Icon, label, value }) => (
+              <li key={label}>
+                <span className="about__icon">
+                  <Icon size={18} />
+                </span>
+                <span className="about__label">{label}</span>
+                <span className="about__value">{value}</span>
+              </li>
+            ))}
+          </ul>
+        </aside>
       </div>
     </section>
   );

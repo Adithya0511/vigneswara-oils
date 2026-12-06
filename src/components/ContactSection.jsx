@@ -1,80 +1,91 @@
-import { MapPin, Phone, Mail, Navigation, MessageCircle } from 'lucide-react';
+import { MapPin, Phone, Mail, Navigation, MessageCircle, ArrowUpRight } from 'lucide-react';
 import './ContactSection.css';
 
 const ContactSection = () => {
   return (
-    <section id="contact" className="section-padding">
+    <section id="contact" className="section contact">
       <div className="container">
-        <h2 className="section-title">Get In Touch</h2>
-        
-        <div className="contact-grid">
-          <div className="contact-info">
-            <h3 className="contact-subtitle">Contact Information</h3>
-            <p className="contact-text">
-              We're here to help and answer any question you might have. We look forward to hearing from you.
+        <div className="section-head">
+          <div>
+            <p className="eyebrow reveal">
+              <span className="num">07</span> Contact
             </p>
-            
-            <div className="contact-details">
-              <div className="contact-item">
-                <MapPin className="contact-icon" />
-                <div>
-                  <h4 className="contact-label">Our Location</h4>
-                  <p className="contact-value">
-                    Vigneswara Oils And Enterprises<br />
-                    Ground Flower, 16-122, Opp. NSR Diary,<br />
-                    Auto Nagar, Kesara, Nandigama,<br />
-                    Andhra Pradesh – 521185
-                  </p>
-                </div>
-              </div>
-              
-              <div className="contact-item">
-                <Phone className="contact-icon" />
-                <div>
-                  <h4 className="contact-label">Phone</h4>
-                  <p className="contact-value">+91 98484 14764</p>
-                </div>
-              </div>
-            </div>
+            <h2 className="display reveal" style={{ '--d': '0.06s' }}>
+              Talk to us about <em>your next order</em>.
+            </h2>
+          </div>
+          <p className="lead reveal" style={{ '--d': '0.12s' }}>
+            Call, message or drop by — we're happy to answer questions, share prices and help you
+            plan regular supply.
+          </p>
+        </div>
 
-            <div className="contact-actions">
-              <a href="tel:+919848414764" className="btn btn-primary contact-btn">
-                <Phone size={18} /> Call Now
-              </a>
-              <a href="mailto:info@vigneswaraoils.com" className="btn btn-secondary contact-btn">
-                <Mail size={18} /> Send Email
-              </a>
-              <a 
-                href="https://maps.google.com/?q=16-122,+Opp.+NSR+Diary,+Auto+Nagar,+Kesara,+Nandigama,+Andhra+Pradesh" 
-                target="_blank" 
+        <div className="contact__grid">
+          <div className="contact__info reveal">
+            <a href="tel:+919848414764" className="contact__row">
+              <span className="contact__icon"><Phone size={20} /></span>
+              <span>
+                <small>Phone</small>
+                <strong>+91 98484 14764</strong>
+              </span>
+              <ArrowUpRight className="contact__go" size={20} />
+            </a>
+            <a href="mailto:info@vigneswaraoils.com" className="contact__row">
+              <span className="contact__icon"><Mail size={20} /></span>
+              <span>
+                <small>Email</small>
+                <strong>info@vigneswaraoils.com</strong>
+              </span>
+              <ArrowUpRight className="contact__go" size={20} />
+            </a>
+            <a
+              href="https://maps.google.com/?q=16-122,+Opp.+NSR+Diary,+Auto+Nagar,+Kesara,+Nandigama,+Andhra+Pradesh"
+              target="_blank"
+              rel="noreferrer"
+              className="contact__row"
+            >
+              <span className="contact__icon"><MapPin size={20} /></span>
+              <span>
+                <small>Visit us</small>
+                <strong>
+                  Ground Floor, 16-122, Opp. NSR Dairy, Auto Nagar, Kesara, Nandigama, Andhra
+                  Pradesh – 521185
+                </strong>
+              </span>
+              <ArrowUpRight className="contact__go" size={20} />
+            </a>
+
+            <div className="contact__actions">
+              <a
+                href="https://wa.me/919848414764?text=Hello,%20I%20would%20like%20to%20know%20more%20about%20Vigneswara%20Oils%20And%20Enterprises%20and%20your%20products/services."
+                target="_blank"
                 rel="noreferrer"
-                className="btn btn-outline contact-btn"
+                className="btn btn-wa"
               >
-                <Navigation size={18} /> Get Directions
+                <MessageCircle size={18} /> Chat on WhatsApp
               </a>
-              <a 
-                href="https://wa.me/919848414764?text=Hello,%20I%20would%20like%20to%20know%20more%20about%20Vigneswara%20Oils%20And%20Enterprises%20and%20your%20products/services." 
-                target="_blank" 
+              <a
+                href="https://maps.google.com/?q=16-122,+Opp.+NSR+Diary,+Auto+Nagar,+Kesara,+Nandigama,+Andhra+Pradesh"
+                target="_blank"
                 rel="noreferrer"
-                className="btn btn-whatsapp contact-btn"
+                className="btn btn-ghost"
               >
-                <MessageCircle size={18} /> WhatsApp
+                <Navigation size={16} /> Get directions
               </a>
             </div>
           </div>
-          
-          <div className="contact-map">
-            {/* Google Maps Embed */}
+
+          <div className="contact__map reveal" style={{ '--d': '0.1s' }}>
             <iframe
-              title="Vigneswara Oils Location"
+              title="Vigneswara Oils location map"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15291.688326227937!2d80.287232!3d16.711831!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a35a64b9b7a4219%3A0xc32a87fb2c9c73bb!2sNandigama%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1689000000000!5m2!1sen!2sin"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen=""
+              allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-            ></iframe>
+            />
+            <div className="contact__map-tag">
+              <span className="contact__pulse" /> Nandigama, Krishna District
+            </div>
           </div>
         </div>
       </div>
