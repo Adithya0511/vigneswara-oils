@@ -44,7 +44,7 @@ const Footer = () => {
             <ul>
               <li><a href="tel:+919848414764">+91 98484 14764</a></li>
               <li><a href="mailto:info@vigneswaraoils.com">info@vigneswaraoils.com</a></li>
-              <li className="footer__addr">Auto Nagar, Kesara, Nandigama, AP – 521185</li>
+              <li className="footer__addr">Vasavi Market, Opp. Sivalayam Temple, Nandigama, AP – 521185</li>
             </ul>
           </div>
         </div>

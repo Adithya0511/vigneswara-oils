@@ -1,6 +1,11 @@
 import { MapPin, Phone, Mail, Navigation, MessageCircle, ArrowUpRight } from 'lucide-react';
 import './ContactSection.css';
 
+const LAT_LNG = '16.775468826293945,80.28704833984375';
+const MAP_URL = `https://www.google.com/maps?q=${LAT_LNG}&z=17&hl=en`;
+const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${LAT_LNG}`;
+const EMBED_URL = `https://maps.google.com/maps?q=${LAT_LNG}&z=17&hl=en&output=embed`;
+
 const ContactSection = () => {
   return (
     <section id="contact" className="section contact">
@@ -39,7 +44,7 @@ const ContactSection = () => {
               <ArrowUpRight className="contact__go" size={20} />
             </a>
             <a
-              href="https://maps.google.com/?q=16-122,+Opp.+NSR+Diary,+Auto+Nagar,+Kesara,+Nandigama,+Andhra+Pradesh"
+              href={MAP_URL}
               target="_blank"
               rel="noreferrer"
               className="contact__row"
@@ -48,8 +53,8 @@ const ContactSection = () => {
               <span>
                 <small>Visit us</small>
                 <strong>
-                  Ground Floor, 16-122, Opp. NSR Dairy, Auto Nagar, Kesara, Nandigama, Andhra
-                  Pradesh – 521185
+                  16-122, Ground Floor, Vasavi Market, Opp. Sivalayam Temple, Nandigama, NTR
+                  District, Andhra Pradesh – 521185
                 </strong>
               </span>
               <ArrowUpRight className="contact__go" size={20} />
@@ -65,7 +70,7 @@ const ContactSection = () => {
                 <MessageCircle size={18} /> Chat on WhatsApp
               </a>
               <a
-                href="https://maps.google.com/?q=16-122,+Opp.+NSR+Diary,+Auto+Nagar,+Kesara,+Nandigama,+Andhra+Pradesh"
+                href={DIRECTIONS_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn-ghost"
@@ -78,7 +83,7 @@ const ContactSection = () => {
           <div className="contact__map reveal" style={{ '--d': '0.1s' }}>
             <iframe
               title="Vigneswara Oils location map"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15291.688326227937!2d80.287232!3d16.711831!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a35a64b9b7a4219%3A0xc32a87fb2c9c73bb!2sNandigama%2C%20Andhra%20Pradesh!5e0!3m2!1sen!2sin!4v1689000000000!5m2!1sen!2sin"
+              src={EMBED_URL}
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
